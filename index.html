@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ifeoma Okechukwu · Video Editor</title>
+<meta name="description" content="Ifeoma Christiana Okechukwu — video editor and brand storyteller in Abuja, Nigeria.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, confident, calm — a working editor's showreel, not a brochure
+   IDEA: an edit timeline — a yellow playhead runs along the top as you scroll
+   PICTURE: her edits rotating in a reel of phones; a small portrait on a yellow disc
+   COLOUR and TYPE: charcoal #262626, butter yellow #FFE375, white; Poppins bold, Instrument Serif for the work title
+   LAYOUT: one column of full-width bands, carousel centred, stacked on mobile */
+:root{color-scheme:dark;--bg:#262626;--bg2:#1d1d1d;--card:#303030;--ink:#f6f4ee;--soft:#c9c6bd;--y:#FFE375}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+button{font:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(64px,9vw,120px) 0}
+h1,h2,h3{font-weight:800;line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+h2{font-size:clamp(32px,4.4vw,50px);margin-bottom:14px}
+h3{font-size:21px;font-weight:700;letter-spacing:-.01em}
+.lede{color:var(--soft);max-width:600px;margin:0 0 44px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:2px solid var(--y);cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s}
+.btn.solid{background:var(--y);color:#1d1d1d}
+.btn.ghost{color:var(--y);background:none}
+.btn:hover{transform:translateY(-2px)}.btn.ghost:hover{background:var(--y);color:#1d1d1d}
+:focus-visible{outline:3px solid var(--y);outline-offset:3px;border-radius:8px}
+.playhead{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--y);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+
+/* header */
+header{position:sticky;top:0;z-index:50;background:rgba(38,38,38,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.logo{font-weight:800;font-size:23px;text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--y)}
+.nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
+.nav ul a{text-decoration:none;color:var(--soft);transition:color .2s}.nav ul a:hover{color:var(--ink)}
+.nav .btn{min-height:42px;padding:0 20px;font-size:15px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:clamp(32px,5vw,72px);align-items:center;padding-top:clamp(40px,6vw,80px);padding-bottom:clamp(40px,5vw,72px)}
+.hero h1{font-size:clamp(44px,6.6vw,84px);line-height:1}
+.hero h1 span{display:block}
+.role{font-size:clamp(18px,2vw,22px);font-weight:600;color:var(--y);margin:20px 0 22px}
+.about{color:var(--soft);max-width:540px;margin:0 0 34px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.where{margin-top:30px;font-size:15px;color:var(--soft)}
+.portrait{position:relative;width:min(100%,280px);aspect-ratio:1;margin:16% auto 0;justify-self:center}
+.disc{position:absolute;inset:0;border-radius:50%;background:var(--y);box-shadow:0 0 0 6px #fff,0 18px 40px rgba(0,0,0,.28)}
+.cut{position:absolute;inset:0;clip-path:inset(-60% 0 0 0 round 0 0 50% 50%)}
+.cut img{position:absolute;left:50%;bottom:0;width:106%;height:auto;max-width:none;transform:translateX(-50%);animation:rise 1.1s .2s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translate(-50%,14%)}to{transform:translate(-50%,0)}}
+
+/* case studies */
+.work{background:var(--bg2);overflow:hidden}
+.work-head{position:relative;display:flex;align-items:flex-end;gap:clamp(12px,2vw,24px);flex-wrap:wrap}
+.serif{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-style:italic;font-size:clamp(56px,8vw,104px);line-height:.95;letter-spacing:-.01em;margin:0}
+.serif b{font-style:normal;font-weight:400;color:var(--y)}
+.arrow{width:clamp(90px,11vw,140px);height:auto;color:var(--y);margin-bottom:-26px;flex:none}
+.arrow path{stroke-dasharray:1;stroke-dashoffset:1}
+.work-head.in .arrow path{animation:draw 1.1s .35s cubic-bezier(.6,.1,.2,1) forwards}
+.work-head.in .arrow path.tip{animation-delay:1.25s;animation-duration:.35s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.work .lede{margin:22px 0 0}
+.stage{position:relative;height:clamp(470px,50vw,580px);margin-top:clamp(20px,3vw,32px);perspective:1500px;touch-action:pan-y;user-select:none}
+.slide{position:absolute;left:50%;top:50%;width:clamp(210px,22vw,270px);transform-style:preserve-3d;transition:transform .9s cubic-bezier(.22,.8,.2,1),opacity .9s,filter .9s;cursor:pointer;will-change:transform}
+.slide.wide{width:clamp(330px,40vw,520px)}
+.frame{position:relative;border-radius:30px;padding:8px;background:#0f0f0f;box-shadow:0 0 0 2px #3b3b3b,0 26px 55px rgba(0,0,0,.45)}
+.frame video,.frame img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:23px;background:#000}
+.wide .frame{border-radius:20px}.wide .frame video,.wide .frame img{aspect-ratio:2/1;border-radius:14px}
+.badge{text-decoration:none;color:var(--ink);position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:8px;padding:7px 13px 7px 9px;border-radius:999px;background:rgba(20,20,20,.75);backdrop-filter:blur(6px);font-size:13px;font-weight:600;opacity:0;transform:translateY(6px);transition:.4s}
+.badge svg{width:18px;height:18px;color:var(--y)}
+.slide.active .badge{opacity:1;transform:none}
+.info{text-align:center;min-height:92px;margin-top:8px}
+.info strong{display:block;font-size:20px;font-weight:700}
+.info span{color:var(--soft);font-size:15px}
+.ctrl{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:18px}
+.round{width:48px;height:48px;border-radius:50%;border:2px solid var(--y);background:none;color:var(--y);display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s}
+.round:hover{background:var(--y);color:#1d1d1d}
+.round svg{width:20px;height:20px}
+.dots{display:flex;gap:8px}
+.dots button{width:44px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.dots i{display:block;width:9px;height:9px;border-radius:9px;background:#555;transition:width .4s,background .4s}
+.dots button[aria-current=true] i{width:28px;background:var(--y)}
+.group{margin-top:clamp(48px,6vw,80px)}
+.group-head{text-align:center}.group-head p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.stage.solo{height:auto;perspective:none}.stage.solo .slide{position:relative;left:auto;top:auto;margin:0 auto;transform:none!important;opacity:1!important;filter:none!important}
+.group.one .ctrl,.group.one .info{display:none}.group.one .stage{margin-bottom:8px}
+.more{display:flex;flex-wrap:wrap;gap:14px;margin-top:48px;align-items:center;justify-content:center}
+.more p{margin:0 6px 0 0;color:var(--soft);font-size:15px}
+
+/* player */
+.player{position:fixed;inset:0;z-index:100;background:rgba(10,10,10,.92);display:none;align-items:center;justify-content:center;padding:70px 16px 24px}
+.player.open{display:flex;animation:fade .3s}
+@keyframes fade{from{opacity:0}}
+.pbox{display:grid;justify-items:center;gap:14px;max-width:100%}
+.pbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 20px;text-align:center}
+.pbar strong{font-size:18px}
+.player video{max-height:calc(100vh - 190px);max-width:min(100%,1100px);border-radius:18px;background:#000}
+.close{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--y);color:#1d1d1d;display:grid;place-items:center;cursor:pointer}
+.close svg{width:22px;height:22px}
+
+/* skills & education */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px)}
+.list{display:grid;gap:14px}
+.item,.job,.edu{background:var(--card);border-radius:20px;padding:22px 24px}
+.item p,.job p{margin:6px 0 0;color:var(--soft);font-size:16px}
+.when{color:var(--y);font-size:14px;font-weight:600;margin-top:4px}
+.job+.job{margin-top:14px}
+.col-title{font-size:15px;font-weight:600;color:var(--y);margin:0 0 14px}
+.education{background:var(--bg2)}
+.edus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
+.edu{padding:clamp(26px,3vw,36px);display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.edu .ic{width:56px;height:56px;border-radius:50%;background:var(--y);color:#1d1d1d;display:grid;place-items:center}
+.edu .ic svg{width:26px;height:26px}
+.edu ul{margin:10px 0 0;padding:0;list-style:none;color:var(--soft);font-size:16px}
+.edu li+li{margin-top:4px}
+
+/* tools */
+.logos{display:flex;flex-wrap:wrap;justify-content:center;gap:clamp(22px,4vw,52px)}
+.tool{display:grid;justify-items:center;gap:12px;font-size:14px;color:var(--soft);font-weight:500;opacity:0;transform:translateY(40px) scale(.3)}
+.logos.pop .tool{animation:pop .75s cubic-bezier(.34,1.7,.5,1) forwards;animation-delay:calc(var(--i)*.12s)}
+@keyframes pop{0%{opacity:0;transform:translateY(40px) scale(.3)}60%{opacity:1}100%{opacity:1;transform:none}}
+.tool i{width:clamp(78px,9vw,96px);aspect-ratio:1;border-radius:50%;background:var(--card);display:grid;place-items:center;transition:transform .3s cubic-bezier(.2,.8,.2,1),background .3s}
+.tool:hover i{transform:translateY(-6px) scale(1.06);background:var(--y)}
+.tool:hover svg{color:#1d1d1d}
+.tool svg{width:42%;height:42%;color:var(--ink);transition:color .3s}
+.center{text-align:center}.center .lede{margin-inline:auto}
+
+/* results */
+.results{background:var(--bg2)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.5vw,28px)}
+.stat{background:var(--card);border-radius:24px;padding:clamp(26px,3vw,40px)}
+.num{font-size:clamp(46px,6vw,72px);font-weight:800;color:var(--y);line-height:1;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stat p{margin:16px 0 0;color:var(--soft);font-size:16px}
+.stat p b{color:var(--ink);font-weight:600;display:block}
+
+/* contact */
+.end{background:var(--y);color:#1d1d1d}
+.end h2{font-size:clamp(38px,6.2vw,80px);max-width:900px;line-height:1.02}
+.end .lede{color:#3c3a33;margin-top:18px}
+.contacts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.contacts a{display:flex;align-items:center;gap:14px;background:#1d1d1d;color:#f6f4ee;text-decoration:none;border-radius:20px;padding:20px 22px;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.contacts a:hover{transform:translateY(-3px)}
+.contacts svg{width:24px;height:24px;flex:none;color:var(--y)}
+.contacts small{display:block;color:#bdbab1;font-size:13px}
+.contacts span{font-weight:600;font-size:16px;overflow-wrap:anywhere}
+footer{background:#1d1d1d;color:#bdbab1;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .nav ul{display:none}
+  .hero{grid-template-columns:1fr}
+  .portrait{order:-1;width:min(52%,200px);margin:14% 0 0;justify-self:start}
+  .grid2,.edus{grid-template-columns:1fr}
+  .contacts{grid-template-columns:1fr}
+}
+@media(max-width:640px){
+  .stats{grid-template-columns:1fr}
+  .stage{height:480px}
+  .slide{width:220px}.slide.wide{width:min(86vw,360px)}
+  .arrow{margin-bottom:-14px}
+  .edu{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv,.tool{opacity:1;transform:none;transition:none}
+  .logos.pop .tool{animation:none}
+  .cut img{animation:none}
+  .arrow path{stroke-dashoffset:0}
+  .work-head.in .arrow path{animation:none}
+  .slide{transition:none}
+  .playhead{display:none}
+}
+</style>
+</head>
+<body>
+<div class="playhead" id="ph" aria-hidden="true"></div>
+
+<header>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="logo" href="#top">Ifeoma<span>.</span></a>
+    <ul>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#tools">Tools</a></li>
+      <li><a href="#results">Results</a></li>
+    </ul>
+    <a class="btn solid" href="#contact">Let's talk</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="wrap hero" aria-label="About me">
+    <div class="rv">
+      <h1><span>Ifeoma</span><span>Okechukwu</span></h1>
+      <p class="role">Video editor &amp; brand storyteller</p>
+      <p class="about">I tell stories across camera, sound and digital platforms. My background combines live broadcasting, brand content, social media and post-production — so every edit is built to hook early, keep the pacing tight and make people stay for the message.</p>
+      <div class="cta">
+        <a class="btn solid" href="#work">Watch my work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+      <p class="where">Based in Abuja, Nigeria</p>
+    </div>
+    <div class="portrait">
+      <div class="disc"></div>
+      <div class="cut"><img src="ifeoma.webp" alt="Ifeoma Okechukwu" width="440" height="470"></div>
+    </div>
+  </section>
+
+  <section class="band work" id="work">
+    <div class="wrap">
+      <div class="work-head rv">
+        <h2 class="serif">Case <b>studies</b></h2>
+        <svg class="arrow" viewBox="0 0 140 90" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path pathLength="1" d="M6 14c30-16 72-10 92 14 14 17 15 36 8 52"/><path class="tip" pathLength="1" d="M90 66l16 16 14-20"/></svg>
+      </div>
+      <p class="lede rv">Short previews of each edit, grouped by type. Tap the front video to watch the full version on Google Drive.</p>
+
+      <div class="group" data-g="talk">
+        <div class="group-head rv"><h3>Talking-head edits</h3><p>Captions, rhythm and text movement that keep viewers watching</p></div>
+        <div class="stage" role="region" aria-roledescription="carousel" aria-label="Talking-head edits" tabindex="0"></div>
+        <div class="info" aria-live="polite"><strong></strong><span></span></div>
+        <div class="ctrl">
+          <button class="round prev" type="button" aria-label="Previous video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <div class="dots"></div>
+          <button class="round next" type="button" aria-label="Next video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="group" data-g="events">
+        <div class="group-head rv"><h3>Event recaps</h3><p>Fast recaps cut to the energy of the room</p></div>
+        <div class="stage" role="region" aria-roledescription="carousel" aria-label="Event recaps" tabindex="0"></div>
+        <div class="info" aria-live="polite"><strong></strong><span></span></div>
+        <div class="ctrl">
+          <button class="round prev" type="button" aria-label="Previous video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <div class="dots"></div>
+          <button class="round next" type="button" aria-label="Next video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="group" data-g="podcast">
+        <div class="group-head rv"><h3>Podcast intro</h3><p>Kinetic captions on a long-form interview</p></div>
+        <div class="stage" role="region" aria-roledescription="carousel" aria-label="Podcast intro" tabindex="0"></div>
+        <div class="info" aria-live="polite"><strong></strong><span></span></div>
+        <div class="ctrl">
+          <button class="round prev" type="button" aria-label="Previous video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <div class="dots"></div>
+          <button class="round next" type="button" aria-label="Next video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+      </div>
+      <div class="more rv">
+        <p>More work:</p>
+        <a class="btn ghost" href="https://drive.google.com/file/d/1qifo310hCvX2Iq5J1CvRR3E_JokxoZpw/view?usp=drivesdk" target="_blank" rel="noopener">Holyhill Radio broadcast</a>
+        <a class="btn ghost" href="https://drive.google.com/file/d/1WuDIzvsOVT30z_5b2bJ0D56XTAbOitdc/view?usp=drivesdk" target="_blank" rel="noopener">DEER Nigeria UGC</a>
+        <a class="btn ghost" href="https://drive.google.com/file/d/1JsOmUxkXGEFOwUzdziwKSNlmG26UgK0f/view?usp=drivesdk" target="_blank" rel="noopener">DEER campaign visual</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="skills">
+    <div class="wrap">
+      <h2 class="rv">Skills &amp; experience</h2>
+      <p class="lede rv">Hands-on experience across live broadcast, post-production and digital content.</p>
+      <div class="grid2">
+        <div class="list rv">
+          <div class="item"><h3>Post-production</h3><p>Short-form video editing, colour grading, captions and motion text in CapCut.</p></div>
+          <div class="item"><h3>Audio</h3><p>Audio mixing and editing with Adobe Audition.</p></div>
+          <div class="item"><h3>Live broadcast</h3><p>Camera operation, production monitoring and technical coordination.</p></div>
+          <div class="item"><h3>Lighting</h3><p>Lighting setup for live production environments.</p></div>
+          <div class="item"><h3>Digital content</h3><p>UGC, social content and analytics with YouTube Studio and Meta tools.</p></div>
+        </div>
+        <div class="rv">
+          <p class="col-title">Where I've worked</p>
+          <div class="job"><h3>DEER Nigeria</h3><div class="when">Digital Marketer · May 2026 – present</div><p>I create and manage digital content, including UGC, to build brand awareness and audience engagement, and support paid campaigns, reporting and community outreach.</p></div>
+          <div class="job"><h3>Holyhill Radio</h3><div class="when">Broadcast Operations Assistant &amp; Show Host · Aug 2025 – May 2026</div><p>I supported live production from setup through broadcast — camera, lighting, audio mixing and colour grading — while co-hosting on air.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band education" id="education">
+    <div class="wrap">
+      <h2 class="rv">Education &amp; certifications</h2>
+      <p class="lede rv">The training behind the work.</p>
+      <div class="edus">
+        <div class="edu rv">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3.5 2.5 8.5 2.5 12 0v-5"/><path d="M22 9v6"/></svg></div>
+          <div><h3>BSc Mass Communication</h3><ul><li>Second Class Upper Division</li><li>Graduated 18 December 2025</li></ul></div>
+        </div>
+        <div class="edu rv">
+          <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg></div>
+          <div><h3>National Youth Service Corps (NYSC)</h3><ul><li>Service year 2024 – 2025</li></ul></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band center" id="tools">
+    <div class="wrap">
+      <h2 class="rv">Tools</h2>
+      <p class="lede rv">What I edit, mix and publish with.</p>
+      <div class="logos" id="logos">
+        <div class="tool" style="--i:0"><i><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="M43.5 35.9L4.505 16.242v-1.383a3.717 3.717 0 0 1 3.722-3.728h21.998a3.717 3.717 0 0 1 3.722 3.728v1.695"/><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" d="m43.5 11.836l-39 19.66l.005 1.645a3.717 3.717 0 0 0 3.723 3.728h21.996a3.717 3.717 0 0 0 3.723-3.728v-1.948"/></svg></i>CapCut</div>
+        <div class="tool" style="--i:1"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M19.75.3H4.25C1.9.3 0 2.2 0 4.55v14.9c0 2.35 1.9 4.25 4.25 4.25h15.5c2.35 0 4.25-1.9 4.25-4.25V4.55C24 2.2 22.1.3 19.75.3zM12.5 16.8h-2.09c-.07.011-.14-.04-.16-.11l-.82-2.39H5.71l-.76 2.36c-.02.09-.1.15-.19.14H2.88c-.11 0-.14-.06-.11-.18l3.22-9.24c.03-.1.06-.21.1-.33.05-.21.08-.42.08-.64-.01-.05.03-.1.08-.11h2.59c.07 0 .12.03.13.08l3.63 10.261c.03.109 0 .159-.1.159zm7.75.011h-1.721c-.079.01-.159-.041-.189-.11-.02-.08-.04-.171-.061-.25-.02-.07-.02-.14-.02-.21-.32.289-.71.5-1.13.619-.36.101-.739.15-1.11.15-.369 0-.74-.05-1.09-.17-.32-.109-.619-.3-.85-.55-.26-.28-.45-.61-.561-.97-.14-.461-.209-.94-.199-1.42V8.94c-.01-.06.029-.12.1-.13h1.939c.061-.01.121.03.131.1v4.731c0 .439.1.789.289 1.039.191.25.58.381 1.031.381.229 0 .459-.041.68-.121.23-.08.439-.189.63-.33V8.92c0-.07.05-.11.14-.11h1.91c.051-.01.109.03.109.08v6.16c0 .271 0 .511.011.72.01.211.021.391.03.551.02.16.029.25.039.359.012.09-.028.131-.108.131zM8.33 10.73c-.1-.31-.19-.61-.29-.92s-.19-.6-.27-.89c-.08-.28-.15-.54-.22-.78h-.02c-.09.43-.2.86-.34 1.29-.15.48-.3.98-.46 1.48-.13.51-.29.98-.44 1.4h2.54c-.06-.21-.14-.46-.23-.72-.09-.27-.18-.56-.27-.86z"/></svg></i>Adobe Audition</div>
+        <div class="tool" style="--i:2"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zM6.962 7.68c.754 0 1.337.549 1.405 1.2.069.583-.171 1.097-.822 1.406-.343.171-.48.172-.549.069-.034-.069 0-.137.069-.206.617-.514.617-.926.548-1.508-.034-.378-.308-.618-.583-.618-1.2 0-2.914 2.674-2.674 4.629.103.754.549 1.646 1.509 1.646.308 0 .65-.103.96-.24.5-.264.799-.47 1.097-.8-.073-.885.704-2.046 1.851-2.046.515 0 .926.205.96.583.068.514-.377.582-.514.582s-.378-.034-.378-.17c-.034-.138.309-.07.275-.378-.035-.206-.24-.274-.446-.274-.72 0-1.131.994-1.029 1.611.035.275.172.549.447.549.205 0 .514-.31.617-.755.068-.308.343-.514.583-.514.102 0 .17.034.205.171v.138c-.034.137-.137.548-.102.651 0 .069.034.171.17.171.092 0 .436-.18.777-.459.117-.59.253-1.298.253-1.357.034-.24.137-.48.617-.48.103 0 .171.034.205.171v.138l-.136.617c.445-.583 1.097-.994 1.508-.994.172 0 .309.102.309.274 0 .103 0 .274-.069.446-.137.377-.309.96-.412 1.474 0 .137.035.274.207.274.171 0 .685-.206 1.096-.754l.007-.004c-.002-.068-.007-.134-.007-.202 0-.411.035-.754.104-.994.068-.274.411-.514.617-.514.103 0 .205.069.205.171 0 .035 0 .103-.034.137-.137.446-.24.857-.24 1.269 0 .24.034.582.102.788 0 .034.035.069.07.069.068 0 .548-.445.89-1.028-.308-.206-.48-.549-.48-.96 0-.72.446-1.097.858-1.097.343 0 .617.24.617.72 0 .308-.103.65-.274.96h.102a.77.77 0 0 0 .584-.24.293.293 0 0 1 .134-.117c.335-.425.83-.74 1.41-.74.48 0 .924.205.959.582.068.515-.378.618-.515.618l-.002-.002c-.138 0-.377-.035-.377-.172 0-.137.309-.068.274-.376-.034-.206-.24-.275-.446-.275-.686 0-1.13.891-1.028 1.611.034.275.171.583.445.583.206 0 .515-.308.652-.754.068-.274.343-.514.583-.514.103 0 .17.034.205.171 0 .069 0 .206-.137.652-.17.308-.171.48-.137.617.034.274.171.48.309.583.034.034.068.102.068.102 0 .069-.034.138-.137.138-.034 0-.068 0-.103-.035-.514-.205-.72-.548-.789-.891-.205.24-.445.377-.72.377-.445 0-.89-.411-.96-.926a1.609 1.609 0 0 1 .075-.649c-.203.13-.422.203-.623.203h-.17c-.447.652-.927 1.098-1.27 1.303a.896.896 0 0 1-.377.104c-.068 0-.171-.035-.205-.104-.095-.152-.156-.392-.193-.667-.481.527-1.145.805-1.453.805-.343 0-.548-.206-.582-.55v-.376c.102-.754.377-1.2.377-1.337a.074.074 0 0 0-.069-.07c-.24 0-1.028.824-1.166 1.373l-.103.445c-.068.309-.377.515-.582.515-.103 0-.172-.035-.206-.172v-.137l.046-.233c-.435.31-.87.508-1.075.508-.308 0-.48-.172-.514-.412-.206.274-.445.412-.754.412-.352 0-.696-.24-.862-.593-.244.275-.523.553-.852.764-.48.309-1.028.549-1.68.549-.582 0-1.097-.309-1.371-.583-.412-.377-.651-.96-.686-1.509-.205-1.68.823-3.84 2.4-4.8.378-.205.755-.343 1.132-.343zm9.77 3.291c-.104 0-.172.172-.172.343 0 .274.137.583.309.755a1.74 1.74 0 0 0 .102-.583c0-.343-.137-.515-.24-.515z"/></svg></i>Canva</div>
+        <div class="tool" style="--i:3"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.919 13.176c.048-.384.084-.768.084-1.176s-.036-.792-.084-1.176l2.532-1.98a.605.605 0 0 0 .144-.768l-2.4-4.152a.603.603 0 0 0-.732-.264l-2.988 1.2a8.767 8.767 0 0 0-2.028-1.176l-.456-3.18A.585.585 0 0 0 14.403 0h-4.8c-.3 0-.552.216-.588.504l-.456 3.18A9.22 9.22 0 0 0 6.531 4.86l-2.988-1.2a.585.585 0 0 0-.732.264l-2.4 4.152a.592.592 0 0 0 .144.768l2.532 1.98c-.048.384-.084.78-.084 1.176s.036.792.084 1.176l-2.532 1.98a.605.605 0 0 0-.144.768l2.4 4.152c.144.264.468.36.732.264l2.988-1.2c.624.48 1.296.876 2.028 1.176l.456 3.18a.585.585 0 0 0 .588.504h4.8c.3 0 .552-.216.588-.504l.456-3.18a9.22 9.22 0 0 0 2.028-1.176l2.988 1.2c.276.108.588 0 .732-.264l2.4-4.152a.605.605 0 0 0-.144-.768l-2.532-1.98zM9.603 15.6V8.4l6 3.6-6 3.6z"/></svg></i>YouTube Studio</div>
+        <div class="tool" style="--i:4"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.915 4.03c-1.968 0-3.683 1.28-4.871 3.113C.704 9.208 0 11.883 0 14.449c0 .706.07 1.369.21 1.973a6.624 6.624 0 0 0 .265.86 5.297 5.297 0 0 0 .371.761c.696 1.159 1.818 1.927 3.593 1.927 1.497 0 2.633-.671 3.965-2.444.76-1.012 1.144-1.626 2.663-4.32l.756-1.339.186-.325c.061.1.121.196.183.3l2.152 3.595c.724 1.21 1.665 2.556 2.47 3.314 1.046.987 1.992 1.22 3.06 1.22 1.075 0 1.876-.355 2.455-.843a3.743 3.743 0 0 0 .81-.973c.542-.939.861-2.127.861-3.745 0-2.72-.681-5.357-2.084-7.45-1.282-1.912-2.957-2.93-4.716-2.93-1.047 0-2.088.467-3.053 1.308-.652.57-1.257 1.29-1.82 2.05-.69-.875-1.335-1.547-1.958-2.056-1.182-.966-2.315-1.303-3.454-1.303zm10.16 2.053c1.147 0 2.188.758 2.992 1.999 1.132 1.748 1.647 4.195 1.647 6.4 0 1.548-.368 2.9-1.839 2.9-.58 0-1.027-.23-1.664-1.004-.496-.601-1.343-1.878-2.832-4.358l-.617-1.028a44.908 44.908 0 0 0-1.255-1.98c.07-.109.141-.224.211-.327 1.12-1.667 2.118-2.602 3.358-2.602zm-10.201.553c1.265 0 2.058.791 2.675 1.446.307.327.737.871 1.234 1.579l-1.02 1.566c-.757 1.163-1.882 3.017-2.837 4.338-1.191 1.649-1.81 1.817-2.486 1.817-.524 0-1.038-.237-1.383-.794-.263-.426-.464-1.13-.464-2.046 0-2.221.63-4.535 1.66-6.088.454-.687.964-1.226 1.533-1.533a2.264 2.264 0 0 1 1.088-.285z"/></svg></i>Meta tools</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band results" id="results">
+    <div class="wrap">
+      <h2 class="rv">Content results</h2>
+      <p class="lede rv">The work wasn't only produced — it connected with audiences.</p>
+      <div class="stats" id="stats">
+        <div class="stat rv"><div class="num" data-from="100" data-to="20" data-suf="%">20%</div><p><b>Organic follower growth</b>in 60 days for Bigfish Production</p></div>
+        <div class="stat rv"><div class="num" data-from="119" data-to="1000" data-suf="+">1,000+</div><p><b>YouTube subscribers</b>from a starting point of 119</p></div>
+        <div class="stat rv"><div class="num" data-from="0" data-to="80" data-suf="K+">80K+</div><p><b>Views in 28 days</b>with 500+ watch hours</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band end" id="contact">
+    <div class="wrap">
+      <h2 class="rv">Let's create stories people want to watch.</h2>
+      <p class="lede rv">Got a brand, an event or a talking-head series that needs editing? Send me a message.</p>
+      <div class="contacts rv">
+        <a href="mailto:ifeomaokey21@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg><div><small>Email</small><span>ifeomaokey21@gmail.com</span></div></a>
+        <a href="https://wa.me/2348127271640" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><div><small>Phone &amp; WhatsApp</small><span>+234 812 727 1640</span></div></a>
+        <a href="https://www.instagram.com/curliechristy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><div><small>Instagram</small><span>@curliechristy</span></div></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Ifeoma Christiana Okechukwu</span><span>Video editing · Broadcast · Digital content</span></div></footer>
+
+
+
+<script>
+{
+  const data={
+    talk:[{f:'talking-head-3',t:'Personal finance explainer',k:'Talking-head edit',d:'https://drive.google.com/file/d/1owRB7lxE4oPa0XZJ7qOVsMAsppZanQ6E/view?usp=drivesdk'},{f:'talking-head-2',t:'Finance edit',k:'Talking-head edit',d:'https://drive.google.com/file/d/1tKEOFdwFfZkXzdhTXy4rns-lT81P84P8/view?usp=drivesdk'},{f:'talking-head-1',t:'Finance explainer 2',k:'Talking-head edit',d:'https://drive.google.com/file/d/1wji-JyQKF0Z9xCqLk30l3639fiJgyw9f/view?usp=drivesdk'}],
+    events:[{f:'corporate-event',t:'Corporate event',k:'Event recap · NOG Energy Week',d:'https://drive.google.com/file/d/1PqP0hBeglZs-5p7kq9rvyzIp_X1y7yVb/view?usp=drivesdk'},{f:'social-event',t:'BTS edit',k:'Behind-the-scenes event edit',d:'https://drive.google.com/file/d/1aiI3qoln0dsAlc4yQwATilhFHdL00ZaQ/view?usp=drivesdk'}],
+    podcast:[{f:'podcast-intro',t:'Podcast intro edit',k:'Long-form interview, cut for social',d:'https://drive.google.com/file/d/1Ya-mPoDdnWMMBiLoTTco05unuLWxnLI-/view?usp=drivesdk',wide:1}]
+  };
+  const PREVIEW=6,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const playIc='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+  let open=false;const reels=[];
+
+  document.querySelectorAll('.group[data-g]').forEach((grp,gi)=>{
+    const clips=data[grp.dataset.g],n=clips.length;
+    const stage=grp.querySelector('.stage'),dots=grp.querySelector('.dots');
+    if(n===1){grp.classList.add('one');stage.classList.add('solo')}
+    stage.innerHTML=clips.map((c,i)=>`<div class="slide${c.wide?' wide':''}"><div class="frame"><video muted loop playsinline preload="none" poster="${c.f}.jpg" src="${c.f}.mp4"></video><a class="badge" href="${c.d}" target="_blank" rel="noopener" tabindex="-1">${playIc}Watch full video</a></div></div>`).join('');
+    dots.innerHTML=clips.map((c,i)=>`<button type="button" aria-label="Show video ${i+1}"><i></i></button>`).join('');
+    const slides=[...stage.children],vids=slides.map(s=>s.querySelector('video')),dotBtns=[...dots.children];
+    let cur=0,dir=1,timer=null,hover=false,visible=false;
+    const layout=()=>{
+      const mob=innerWidth<640,sp=mob?150:Math.min(innerWidth*.17,230);
+      if(n>1)slides.forEach((s,i)=>{
+        let o=((i-cur)%n+n)%n;if(o>n/2)o-=n;if(n===2&&o)o=-dir;
+        const a=Math.abs(o),hide=a>(mob?1:2);
+        s.style.transform=`translate(-50%,-50%) translateX(${o*sp}px) translateZ(${-a*180}px) rotateY(${o*-24}deg)`;
+        s.style.opacity=hide?0:a?(a>1?.35:.7):1;s.style.filter=a?'brightness(.55)':'none';
+        s.style.zIndex=10-a;s.style.pointerEvents=hide?'none':'auto';
+        s.classList.toggle('active',!a);s.setAttribute('aria-hidden',a?'true':'false');
+      });else slides[0].classList.add('active');
+      dotBtns.forEach((d,i)=>d.setAttribute('aria-current',i===cur));
+      grp.querySelector('.info strong').textContent=clips[cur].t;
+      grp.querySelector('.info span').textContent=clips[cur].k;
+      vids.forEach((v,i)=>{if(i===cur&&visible&&!open){v.preload='auto';v.play().catch(()=>{})}else v.pause()});
+    };
+    const restart=()=>{clearInterval(timer);if(!reduce&&n>1)timer=setInterval(()=>{if(!hover&&visible&&!open)go(cur+1)},5500+gi*700)};
+    const go=(i,d)=>{const was=cur;dir=d??(i>cur?1:-1);cur=(i+n)%n;vids[was].currentTime=0;layout();restart()};
+    let sx=null,moved=false;
+    stage.addEventListener('pointerdown',e=>{sx=e.clientX;moved=false});
+    stage.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(n>1&&Math.abs(dx)>40){moved=true;go(cur+(dx<0?1:-1),dx<0?1:-1)}});
+    slides.forEach((s,i)=>{
+      s.addEventListener('mouseenter',()=>{if(i!==cur){vids[i].preload='auto';vids[i].play().catch(()=>{})}});
+      s.addEventListener('mouseleave',()=>{if(i!==cur){vids[i].pause();vids[i].currentTime=0}});
+      s.addEventListener('click',()=>{if(moved)return;i===cur?slides[i].querySelector('.badge').click():go(i)});
+    });
+    stage.addEventListener('keydown',e=>{if(n>1&&e.key==='ArrowRight')go(cur+1,1);if(n>1&&e.key==='ArrowLeft')go(cur-1,-1);if(e.key==='Enter')slides[cur].querySelector('.badge').click()});
+    stage.addEventListener('mouseenter',()=>hover=true);stage.addEventListener('mouseleave',()=>hover=false);
+    grp.querySelector('.prev').addEventListener('click',()=>go(cur-1,-1));
+    grp.querySelector('.next').addEventListener('click',()=>go(cur+1,1));
+    dotBtns.forEach((d,i)=>d.addEventListener('click',()=>go(i)));
+    new IntersectionObserver(es=>{visible=es[0].isIntersecting;layout()},{threshold:.35}).observe(stage);
+    addEventListener('resize',layout);
+    reels.push({layout});layout();restart();
+  });
+
+  const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.2});
+  document.querySelectorAll('.rv').forEach(el=>ro.observe(el));
+
+  const logos=document.getElementById('logos');
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){logos.classList.remove('pop');void logos.offsetWidth;logos.classList.add('pop')}else if(!e.isIntersecting&&e.boundingClientRect.top>0)logos.classList.remove('pop')}),{threshold:.4}).observe(logos);
+
+  const fmt=(n,suf)=>n.toLocaleString('en-US')+suf;
+  const count=el=>{const a=+el.dataset.from,b=+el.dataset.to,suf=el.dataset.suf||'';if(reduce){el.textContent=fmt(b,suf);return}let t0=null;const step=t=>{t0??=t;const p=Math.min((t-t0)/1800,1),e=1-Math.pow(1-p,4);el.textContent=fmt(Math.round(a+(b-a)*e),suf);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)};
+  new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.querySelectorAll('.num').forEach(count)}),{threshold:.4}).observe(document.getElementById('stats'));
+
+  const ph=document.getElementById('ph');
+  const onScroll=()=>{const h=document.documentElement;ph.style.transform='scaleX('+(h.scrollTop/((h.scrollHeight-h.clientHeight)||1))+')'};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+}
+</script>
+</body>
+</html>
